@@ -1,3 +1,5 @@
+import Link from 'next/link';
+
 import { Meta } from '@/layouts/Meta';
 import { Main } from '@/templates/Main';
 import { AppConfig } from '@/utils/AppConfig';
@@ -14,7 +16,9 @@ const Index = () => {
       setIsCartOpen={() => {}}
     >
       <div className="container mx-auto flex">
-        <div>Content</div>
+        <div>
+          <Link href="/category/all-items">Browse our products</Link>
+        </div>
         <div>Cart</div>
       </div>
     </Main>

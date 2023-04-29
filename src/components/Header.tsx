@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import type { Dispatch, SetStateAction } from 'react';
 import { AiOutlineShoppingCart } from 'react-icons/ai';
 
@@ -13,7 +14,9 @@ const Header = (props: HeaderProps): JSX.Element => {
     <header className="fixed top-0 z-10 w-full bg-blue-700">
       <div className="container mx-auto bg-blue-700 p-5 text-3xl text-white">
         <div className="flex items-center justify-between">
-          <div>{title}</div>
+          <Link href="/">
+            <div>{title}</div>
+          </Link>
           <div>
             <button
               type="button"

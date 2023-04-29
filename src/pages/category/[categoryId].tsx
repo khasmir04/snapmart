@@ -64,10 +64,34 @@ const CategoryPage = (): JSX.Element => {
         title: 'Do you wish to proceed?',
         text: 'Confirm Payment',
         icon: 'question',
+        html: `
+          <div class="flex flex-col gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-semibold">Total Amount:</span>
+              <span class="font-semibold text-red-500">
+              &#8369;
+                ${cartItems
+                  .reduce(
+                    (acc, item) => acc + item.unitPrice * item.quantity,
+                    0
+                  )
+                  .toLocaleString()}
+              </span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="font-semibold">Total Items:</span>
+              <span class="font-semibold text-red-500">
+                ${cartItems.reduce((acc, item) => acc + item.quantity, 0)}
+              </span>
+            </div>
+          </div>
+
+        `,
         confirmButtonText: 'OK',
         confirmButtonColor: '#0F477C',
         showCancelButton: true,
         cancelButtonText: 'Cancel',
+        allowOutsideClick: false,
       }).then((result) => {
         if (result.isConfirmed) {
           MySwal.fire({
@@ -76,6 +100,7 @@ const CategoryPage = (): JSX.Element => {
             icon: 'success',
             confirmButtonText: 'OK',
             confirmButtonColor: '#0F477C',
+            allowOutsideClick: false,
           }).then(() => {
             setIsPurchaseModalVisible(false);
             setCartItems([]);
